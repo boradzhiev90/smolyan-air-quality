@@ -1,0 +1,33 @@
+name: Update Smolyan Satellite Air Data
+
+on:
+  schedule:
+    - cron: '0 * * * *' # Изпълнява се автоматично на всеки кръгъл час
+  workflow_dispatch:     # Позволява ръчно пускане с 1 бутон по всяко време
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch and sign satellite data
+        env:
+          HMAC_SECRET: ${{ secrets.HMAC_SECRET }}
+        run: python fetch_satellite.py
+
+      - name: Commit and push updated JSON
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add satellite_data.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update Smolyan satellite data" && git push)
