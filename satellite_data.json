@@ -1,8 +1,8 @@
 {
   "city": "Smolyan",
-  "timestamp": "2027-01-02T09:41:23Z",
-  "pm25": 2.9,
-  "no2": 0.5,
+  "timestamp": "2027-01-02T16:40:27Z",
+  "pm25": 5.1,
+  "no2": 0.9,
   "aqi": 29,
-  "hmac": "5f4f2d14739486d8857c23ea5c426cf870a259a311b6933094ace2f52442d693"
+  "hmac": "21e736f28dfddc5afc6b28f0e112a155fe5cdb5a4a65aafd9ce807e4e0aa1ef4"
 }
